@@ -1,5 +1,6 @@
-import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, ExternalLink, Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { GoogleMapsPinLogo } from "@/components/ui/BrandIcons";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BUSINESS, NAV_ITEMS, SERVICES } from "@/content/site";
 
@@ -67,7 +68,7 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--ink-secondary)]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-navy)]" aria-hidden="true" />
+                <GoogleMapsPinLogo className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-navy)]" />
                 <span>{BUSINESS.fullAddress}</span>
               </li>
               <li className="flex items-center gap-2.5">
@@ -101,17 +102,26 @@ export function Footer() {
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-navy)] hover:underline"
             >
+              <GoogleMapsPinLogo className="h-4 w-4 shrink-0" />
               Get directions
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-[var(--line-hairline)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {currentYear} {BUSINESS.name}
-          </p>
-          <p>{BUSINESS.plusCode}</p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-[var(--line-hairline)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <p>
+              © {currentYear} {BUSINESS.name}
+            </p>
+            <p>
+              Designed &amp; Developed by{" "}
+              <span className="font-semibold text-[var(--ink-primary)]">
+                Lumenxo Software Private Limited
+              </span>
+            </p>
+          </div>
+          <p className="font-timestamp">{BUSINESS.plusCode}</p>
         </div>
       </div>
     </footer>

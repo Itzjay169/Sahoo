@@ -1,7 +1,8 @@
 "use client";
 
-import { Clock, ExternalLink, Mail, MapPin, Phone, UserRound } from "lucide-react";
+import { Clock, ExternalLink, Mail, Phone, UserRound } from "lucide-react";
 import { LazyMap } from "@/components/sections/LazyMap";
+import { GoogleMapsPinLogo } from "@/components/ui/BrandIcons";
 import TiltedCard from "@/components/ui/TiltedCard";
 import { BUSINESS, HOW_WE_WORK, PHOTOS } from "@/content/site";
 
@@ -224,7 +225,7 @@ export function AboutSections() {
             </h2>
             <ul className="mt-6 space-y-4 text-sm text-[var(--ink-secondary)] sm:text-base">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-navy)]" aria-hidden="true" />
+                <GoogleMapsPinLogo className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-navy)]" />
                 <span>{BUSINESS.fullAddress}</span>
               </li>
               <li className="flex items-center gap-3">
@@ -244,6 +245,7 @@ export function AboutSections() {
               rel="noopener noreferrer"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[var(--brand-navy)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-on-primary)] transition-opacity hover:opacity-90"
             >
+              <GoogleMapsPinLogo className="h-4 w-4 shrink-0" />
               Get directions
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>

@@ -1,10 +1,11 @@
 "use client";
 
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { WhatsAppLogo } from "@/components/ui/BrandIcons";
 import { BUSINESS } from "@/content/site";
 
-// On phones, docks a sleek two-button Call / WhatsApp bar at the bottom so floating actions
-// never overlap form inputs or copy; on tablets and desktops, floats circular buttons in the corner.
+// On phones, docks a sleek two-button Call / WhatsApp bar with the authentic WhatsApp logo
+// and pre-filled enquiry draft; on tablets and desktops, floats circular corner actions.
 export function FloatingActions() {
   return (
     <>
@@ -15,7 +16,7 @@ export function FloatingActions() {
         <a
           href={BUSINESS.phoneHref}
           aria-label={`Call ${BUSINESS.name} at ${BUSINESS.phoneDisplay}`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[var(--brand-accent)] px-3 py-2 text-sm font-semibold text-[var(--brand-on-accent)]"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[var(--brand-accent)] px-3 py-2 text-sm font-semibold text-[var(--brand-on-accent)] shadow-sm transition-opacity hover:opacity-90"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           <span>Call now</span>
@@ -25,9 +26,9 @@ export function FloatingActions() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Message ${BUSINESS.name} on WhatsApp`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[var(--brand-whatsapp-border)] bg-[var(--brand-whatsapp)] px-3 py-2 text-sm font-semibold text-[var(--brand-whatsapp-text)]"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[var(--brand-whatsapp-border)] bg-[var(--brand-whatsapp)] px-3 py-2 text-sm font-semibold text-[var(--brand-whatsapp-text)] shadow-sm transition-opacity hover:opacity-90"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <WhatsAppLogo className="h-4 w-4 shrink-0" />
           <span>WhatsApp</span>
         </a>
       </div>
@@ -41,14 +42,14 @@ export function FloatingActions() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Message ${BUSINESS.name} on WhatsApp`}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--brand-whatsapp-border)] bg-[var(--brand-whatsapp)] text-[var(--brand-whatsapp-text)] shadow-lg transition-transform hover:scale-105 focus-visible:outline-2"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--brand-whatsapp-border)] bg-[var(--brand-whatsapp)] text-[var(--brand-whatsapp-text)] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-2"
         >
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          <WhatsAppLogo className="h-6 w-6" />
         </a>
         <a
           href={BUSINESS.phoneHref}
           aria-label={`Call ${BUSINESS.name} at ${BUSINESS.phoneDisplay}`}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--brand-accent-strong)] bg-[var(--brand-accent)] text-[var(--brand-on-accent)] shadow-lg transition-transform hover:scale-105 focus-visible:outline-2"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--brand-accent-strong)] bg-[var(--brand-accent)] text-[var(--brand-on-accent)] shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-2"
         >
           <Phone className="h-5 w-5" aria-hidden="true" />
         </a>

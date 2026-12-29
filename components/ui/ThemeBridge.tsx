@@ -7,6 +7,18 @@ import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 
 export type VisionMode = "day" | "night";
 
+export interface TransitionOrigin {
+  x: number;
+  y: number;
+}
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => {
+    ready: Promise<void>;
+    finished: Promise<void>;
+  };
+};
+
 const emptySubscribe = () => () => {};
 
 // Detects client hydration cleanly via useSyncExternalStore without triggering ESLint
@@ -20,19 +32,62 @@ export function useHasMounted(): boolean {
 }
 
 // Exposes the single shared Day / Night Vision state backed by next-themes so
-// Tailwind v4 tokens, Astryx <Theme>, and the Three.js camera never drift out of sync.
+// Tailwind v4 tokens, Astryx <Theme>, and the Three.js camera animate in lockstep.
 export function useVisionMode() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useHasMounted();
   const isNight = mounted ? resolvedTheme === "dark" : false;
   const mode: VisionMode = isNight ? "night" : "day";
 
-  const setVisionMode = (next: VisionMode) => {
-    setTheme(next === "night" ? "dark" : "light");
+  const applyThemeWithIris = (next: VisionMode, origin?: TransitionOrigin) => {
+    const htmlTheme = next === "night" ? "dark" : "light";
+    const commit = () => {
+      document.documentElement.setAttribute("data-theme", htmlTheme);
+      document.documentElement.classList.toggle("dark", htmlTheme === "dark");
+      setTheme(htmlTheme);
+    };
+
+    if (typeof window === "undefined") {
+      setTheme(htmlTheme);
+      return;
+    }
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as ViewTransitionDocument;
+
+    if (prefersReduced || !doc.startViewTransition) {
+      commit();
+      return;
+    }
+
+    const x = origin?.x ?? window.innerWidth - 120;
+    const y = origin?.y ?? 36;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    const root = document.documentElement;
+    root.style.setProperty("--iris-x", `${x}px`);
+    root.style.setProperty("--iris-y", `${y}px`);
+    root.style.setProperty("--iris-radius", `${Math.ceil(maxRadius)}px`);
+    root.classList.add("vision-transitioning");
+
+    const transition = doc.startViewTransition(() => {
+      commit();
+    });
+
+    transition.finished.finally(() => {
+      root.classList.remove("vision-transitioning");
+    });
   };
 
-  const toggleVisionMode = () => {
-    setVisionMode(isNight ? "day" : "night");
+  const setVisionMode = (next: VisionMode, origin?: TransitionOrigin) => {
+    applyThemeWithIris(next, origin);
+  };
+
+  const toggleVisionMode = (origin?: TransitionOrigin) => {
+    applyThemeWithIris(isNight ? "day" : "night", origin);
   };
 
   return { mode, isNight, mounted, setVisionMode, toggleVisionMode };

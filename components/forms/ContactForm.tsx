@@ -167,7 +167,7 @@ export function ContactForm() {
             setName(value);
             clearError("name");
           }}
-          placeholder="Your name"
+          placeholder="Jay"
           isRequired
           width="100%"
           size="lg"

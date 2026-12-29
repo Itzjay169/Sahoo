@@ -1,4 +1,5 @@
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ExternalLink, Mail, Phone } from "lucide-react";
+import { GoogleMapsPinLogo, WhatsAppLogo } from "@/components/ui/BrandIcons";
 import { BUSINESS } from "@/content/site";
 
 // Direct contact cards for Call, WhatsApp, Email, and Directions shown beside the enquiry form.
@@ -29,7 +30,7 @@ export function ContactGrid() {
         rel="noopener noreferrer"
         className="flex items-start gap-4 border border-[var(--line-hairline)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--brand-whatsapp)]"
       >
-        <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-whatsapp)]" aria-hidden="true" />
+        <WhatsAppLogo className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-whatsapp)]" />
         <div>
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             WhatsApp
@@ -64,7 +65,7 @@ export function ContactGrid() {
         rel="noopener noreferrer"
         className="flex items-start gap-4 border border-[var(--line-hairline)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--brand-navy)]"
       >
-        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-navy)]" aria-hidden="true" />
+        <GoogleMapsPinLogo className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-navy)]" />
         <div className="min-w-0">
           <h2 className="font-display inline-flex items-center gap-1.5 text-base font-bold text-[var(--ink-primary)]">
             <span>Directions</span>

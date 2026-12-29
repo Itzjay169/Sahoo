@@ -1,7 +1,8 @@
 "use client";
 
-import { ExternalLink, MapPin } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { GoogleMapsPinLogo } from "@/components/ui/BrandIcons";
 import { BUSINESS } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export function LazyMap({ heightClassName = "h-[360px]" }: LazyMapProps) {
         />
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-          <MapPin className="h-8 w-8 text-[var(--brand-navy)]" aria-hidden="true" />
+          <GoogleMapsPinLogo className="h-8 w-8 text-[var(--brand-navy)]" />
           <div>
             <p className="font-display text-lg font-bold text-[var(--ink-primary)]">
               {BUSINESS.name}
@@ -73,6 +74,7 @@ export function LazyMap({ heightClassName = "h-[360px]" }: LazyMapProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--line-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)]"
             >
+              <GoogleMapsPinLogo className="h-3.5 w-3.5 shrink-0" />
               Get directions
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>

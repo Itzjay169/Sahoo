@@ -80,13 +80,16 @@ export interface PlannerPreset {
   cameras: readonly PlannerCamera[];
 }
 
+export const WHATSAPP_DRAFT_MESSAGE =
+  "Hello Sahoo Technology, I want to know about your CCTV installation and other details. Please share details about your services.";
+
 export const BUSINESS = {
   name: "Sahoo Technology",
   category: "CCTV surveillance",
   ownerName: "Omm Prakash Sahoo",
   phoneDisplay: "+91 98611 89394",
   phoneHref: "tel:+919861189394",
-  whatsappHref: "https://wa.me/919861189394",
+  whatsappHref: `https://wa.me/919861189394?text=${encodeURIComponent(WHATSAPP_DRAFT_MESSAGE)}`,
   email: "omprakashsahoo5122007@gmail.com",
   emailHref: "mailto:omprakashsahoo5122007@gmail.com",
   town: "Kesora, Bhubaneswar",

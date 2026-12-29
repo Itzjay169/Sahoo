@@ -2,11 +2,12 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { Drawer, DrawerHeader } from "@astryxdesign/core/Drawer";
-import { MapPin, Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeVisionSwitch } from "@/components/layout/ThemeVisionSwitch";
+import { GoogleMapsPinLogo } from "@/components/ui/BrandIcons";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BUSINESS, NAV_ITEMS } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -100,7 +101,7 @@ export function MobileMenu() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[var(--line-hairline)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-sunken)]"
             >
-              <MapPin className="h-4 w-4" />
+              <GoogleMapsPinLogo className="h-4 w-4 shrink-0" />
               Get directions
             </a>
           </div>

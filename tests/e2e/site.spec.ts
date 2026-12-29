@@ -14,10 +14,13 @@ test.describe("Sahoo Technology site", () => {
     await expect(page.locator("h1")).toContainText("About Sahoo Technology");
     await expect(page.getByTestId("detailed-footer")).toBeVisible();
     await expect(page.getByTestId("detailed-footer")).toContainText("Omm Prakash Sahoo");
+    await expect(page.getByTestId("detailed-footer")).toContainText("Lumenxo Software Private Limited");
 
     await page.goto("/contact");
     await expect(page.locator("h1")).toContainText("Contact Sahoo Technology");
     await expect(page.getByTestId("detailed-footer")).toBeVisible();
+    await expect(page.getByTestId("detailed-footer")).toContainText("Lumenxo Software Private Limited");
+    await expect(page.getByRole("textbox", { name: /Full name/i })).toHaveAttribute("placeholder", "Jay");
   });
 
   test("persists Day / Night Vision switch across reloads and navigation", async ({ page }) => {
@@ -38,6 +41,7 @@ test.describe("Sahoo Technology site", () => {
 
   test("interactive coverage planner toggles presets and cameras via keyboard", async ({ page }) => {
     await page.goto("/services");
+    await expect(page.getByRole("region", { name: "Scrollable CCTV service catalogue" })).toBeVisible();
     await page.getByRole("tab", { name: "Shop" }).click();
     await expect(page.getByText("Shop camera points")).toBeVisible();
 
@@ -69,6 +73,18 @@ test.describe("Sahoo Technology site", () => {
 
     await page.getByRole("button", { name: /Send enquiry/i }).click();
     await expect(page.getByRole("status").filter({ hasText: "Priya Mohanty" })).toBeVisible();
+  });
+
+  test("WhatsApp links open with drafted enquiry message and Home services scroll horizontally", async ({ page }) => {
+    await page.goto("/");
+    const waLink = page.locator("a[href*='wa.me/919861189394']").first();
+    await expect(waLink).toHaveAttribute("href", /\?text=/);
+    const href = await waLink.getAttribute("href");
+    expect(decodeURIComponent(href ?? "")).toContain("CCTV installation");
+
+    const rail = page.getByRole("region", { name: "Scrollable CCTV services preview" });
+    const canScroll = await rail.evaluate((el) => el.scrollWidth > el.clientWidth);
+    expect(canScroll).toBe(true);
   });
 
   test("keeps content visible and avoids horizontal overflow with reduced motion", async ({ page }) => {

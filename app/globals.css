@@ -338,6 +338,53 @@ html.dark .ir-wash {
   opacity: 0.35;
 }
 
+/* Smooth scrollbar-free horizontal snap rails for Home and Services carousels. */
+.scroll-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.scroll-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Circular camera-iris reveal when toggling Day / Night Vision mode. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes vision-iris-open {
+  from {
+    clip-path: circle(0px at var(--iris-x, 90%) var(--iris-y, 36px));
+  }
+  to {
+    clip-path: circle(var(--iris-radius, 1800px) at var(--iris-x, 90%) var(--iris-y, 36px));
+  }
+}
+
+.vision-transitioning::view-transition-new(root) {
+  animation: vision-iris-open 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vision-ring-flash {
+  0% {
+    opacity: 0.7;
+    box-shadow: inset 0 0 0 2px var(--focus-ring);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 var(--focus-ring);
+  }
+}
+
+.vision-pulse-ring {
+  animation: vision-ring-flash 0.5s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -356,5 +403,9 @@ html.dark .ir-wash {
   .vf-frame:focus-within .ir-photo,
   .vf-frame[data-locked="true"] .ir-photo {
     transform: none;
+  }
+  .vision-transitioning::view-transition-new(root),
+  .vision-pulse-ring {
+    animation: none;
   }
 }

@@ -1,5 +1,6 @@
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import Link from "next/link";
+import { WhatsAppLogo } from "@/components/ui/BrandIcons";
 import Magnet from "@/components/ui/Magnet";
 import { BUSINESS } from "@/content/site";
 
@@ -54,7 +55,7 @@ export function CtaBand({
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-[var(--brand-whatsapp-border)] bg-[var(--brand-whatsapp)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-whatsapp-text)] transition-opacity hover:opacity-90"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppLogo className="h-4 w-4 shrink-0" />
               WhatsApp
             </a>
 
