@@ -1,0 +1,360 @@
+/* hallmark-audit: sahoo-technology · seen-through-the-lens · day/night optical theme · waivers: 48(react-bits internal masks) */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Sahoo Technology optical design tokens sampled from the business logo:
+ * navy #002858, shield blue #1070D0, signal orange #C85000 / #F57000, cool slate neutrals.
+ * Red (#D12026 / #FF4448) is reserved strictly for the REC indicator dot and error states.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #f3f6fa;
+    --bg-surface: #fafcff;
+    --bg-sunken: #e6edf5;
+    --bg-elevated: #f7faff;
+    --ink-primary: #0a1a2b;
+    --ink-secondary: #374a5e;
+    --ink-muted: #4b6075;
+    --brand-navy: #002858;
+    --brand-blue: #1070d0;
+    --brand-accent: #c24c00;
+    --brand-accent-strong: #9e3d00;
+    --brand-accent-rule: #f57000;
+    --brand-on-primary: #f6f9fc;
+    --brand-on-accent: #fafcff;
+    --brand-whatsapp: #0e7a4b;
+    --brand-whatsapp-border: #0b613c;
+    --brand-whatsapp-text: #fafcff;
+    --ir-tint: rgba(16, 112, 208, 0.14);
+    --ir-cone: rgba(16, 112, 208, 0.16);
+    --ir-accent: #0f7648;
+    --ir-wash-top: rgba(66, 200, 118, 0.14);
+    --ir-wash-bottom: rgba(30, 130, 74, 0.08);
+    --overlay-scrim: rgba(8, 16, 26, 0.84);
+    --line-hairline: #c4d2e0;
+    --line-strong: #8fa4ba;
+    --status-rec: #d12026;
+    --status-rec-photo: #ff474d;
+    --status-error: #b8191f;
+    --status-error-bg: #fcebeb;
+    --status-success: #0b5d47;
+    --status-success-bg: #e7f5f0;
+    --focus-ring: #1070d0;
+    --logo-plate-bg: #fafcff;
+    --header-bg: rgba(243, 246, 250, 0.92);
+    --vf-lock-color: #f57000;
+  }
+
+  html[data-theme="dark"],
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: #091119;
+    --bg-surface: #101b26;
+    --bg-sunken: #060b11;
+    --bg-elevated: #142230;
+    --ink-primary: #e6f0ea;
+    --ink-secondary: #b5c6be;
+    --ink-muted: #93aba0;
+    --brand-navy: #63b0ff;
+    --brand-blue: #52a4f5;
+    --brand-accent: #ff8e38;
+    --brand-accent-strong: #ffa661;
+    --brand-accent-rule: #ff8a2b;
+    --brand-on-primary: #07121e;
+    --brand-on-accent: #140c03;
+    --brand-whatsapp: #0f7f4f;
+    --brand-whatsapp-border: #17a065;
+    --brand-whatsapp-text: #f7fbf8;
+    --ir-tint: rgba(94, 226, 142, 0.14);
+    --ir-cone: rgba(94, 226, 142, 0.22);
+    --ir-accent: #5ee28e;
+    --ir-wash-top: rgba(66, 200, 118, 0.16);
+    --ir-wash-bottom: rgba(30, 130, 74, 0.09);
+    --overlay-scrim: rgba(5, 11, 17, 0.88);
+    --line-hairline: #223547;
+    --line-strong: #39556d;
+    --status-rec: #ff474d;
+    --status-rec-photo: #ff474d;
+    --status-error: #ff7a7f;
+    --status-error-bg: #321316;
+    --status-success: #62e09d;
+    --status-success-bg: #0c261d;
+    --focus-ring: #5ee28e;
+    --logo-plate-bg: #f6f9fc;
+    --header-bg: rgba(9, 17, 25, 0.92);
+    --vf-lock-color: #5ee28e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+    color: var(--ink-primary);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  a:active,
+  button:active {
+    transform: translateY(1px);
+  }
+
+  button:disabled,
+  input:disabled,
+  textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Override Astryx theme tokens inside astryx-theme layer so inputs, selects,
+ * buttons, switches, drawers, and accordions share the logo palette in both modes. */
+@layer astryx-theme {
+  :root [data-astryx-theme="neutral"],
+  html[data-astryx-theme="neutral"] [data-astryx-theme="neutral"],
+  [data-astryx-theme="neutral"] {
+    --font-family-heading: var(--font-archivo), "Archivo", system-ui, sans-serif;
+    --font-family-body: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+    --font-family-code: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+    --color-background-body: var(--bg-canvas);
+    --color-background-surface: var(--bg-surface);
+    --color-background-card: var(--bg-surface);
+    --color-background-popover: var(--bg-elevated);
+    --color-background-muted: var(--bg-sunken);
+    --color-text-primary: var(--ink-primary);
+    --color-text-secondary: var(--ink-secondary);
+    --color-accent: var(--brand-navy);
+    --color-text-accent: var(--brand-navy);
+    --color-on-accent: var(--brand-on-primary);
+    --color-border: var(--line-hairline);
+    --color-border-strong: var(--line-strong);
+    --color-error: var(--status-error);
+    --color-text-error: var(--status-error);
+    --color-border-error: var(--status-error);
+    --color-error-muted: var(--status-error-bg);
+    --color-focus-ring: var(--focus-ring);
+  }
+}
+
+/* Match TiltedCard photos to the site-wide infrared Night Vision filter. */
+html[data-theme="dark"] .about-tilt-card img,
+html.dark .about-tilt-card img {
+  filter: grayscale(100%) contrast(1.09) brightness(0.92);
+}
+
+/* Ensure primary Astryx buttons pick up the Sahoo navy brand fill over neutral theme defaults. */
+[data-astryx-theme="neutral"] button[data-variant="primary"],
+[data-astryx-theme="neutral"] button[type="submit"] {
+  background-color: var(--brand-navy);
+  color: var(--brand-on-primary);
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 112;
+  }
+
+  .font-timestamp {
+    font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Camera infrared filter applied to surveillance photographs in Night Vision mode. */
+.ir-photo {
+  transition: filter 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] .ir-photo,
+html.dark .ir-photo {
+  filter: grayscale(100%) contrast(1.09) brightness(0.92);
+}
+
+.ir-wash {
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--ir-wash-top) 0%,
+    var(--ir-wash-bottom) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+html[data-theme="dark"] .ir-wash,
+html.dark .ir-wash {
+  opacity: 1;
+}
+
+/* Subtle blinking REC dot — red is used exclusively here and on validation errors. */
+@keyframes rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.rec-dot {
+  animation: rec-pulse 1.9s ease-in-out infinite;
+}
+
+/* Viewfinder focus-lock corner brackets snap inward on hover, keyboard focus, or tap. */
+.vf-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--brand-blue);
+  pointer-events: none;
+  opacity: 0.72;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.vf-frame:hover .vf-bracket,
+.vf-frame:focus-within .vf-bracket,
+.vf-frame[data-locked="true"] .vf-bracket {
+  opacity: 1;
+  border-color: var(--vf-lock-color);
+}
+
+.vf-tl {
+  top: 8px;
+  left: 8px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.vf-tr {
+  top: 8px;
+  right: 8px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+.vf-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+.vf-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.vf-frame:hover .vf-tl,
+.vf-frame:focus-within .vf-tl,
+.vf-frame[data-locked="true"] .vf-tl {
+  transform: translate(6px, 6px);
+}
+.vf-frame:hover .vf-tr,
+.vf-frame:focus-within .vf-tr,
+.vf-frame[data-locked="true"] .vf-tr {
+  transform: translate(-6px, 6px);
+}
+.vf-frame:hover .vf-bl,
+.vf-frame:focus-within .vf-bl,
+.vf-frame[data-locked="true"] .vf-bl {
+  transform: translate(6px, -6px);
+}
+.vf-frame:hover .vf-br,
+.vf-frame:focus-within .vf-br,
+.vf-frame[data-locked="true"] .vf-br {
+  transform: translate(-6px, -6px);
+}
+
+.vf-frame:hover .ir-photo,
+.vf-frame:focus-within .ir-photo,
+.vf-frame[data-locked="true"] .ir-photo {
+  transform: scale(1.03);
+}
+
+.vf-timestamp {
+  opacity: 0.78;
+  transform: translateY(0);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.vf-frame:hover .vf-timestamp,
+.vf-frame:focus-within .vf-timestamp,
+.vf-frame[data-locked="true"] .vf-timestamp {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Fine optical lens ring pattern used sparingly on the hero and CTA backdrops. */
+.lens-reticle {
+  background-image:
+    radial-gradient(circle at center, transparent 118px, var(--line-hairline) 119px, transparent 120px),
+    radial-gradient(circle at center, transparent 210px, var(--line-hairline) 211px, transparent 212px),
+    linear-gradient(to right, transparent 49.9%, var(--line-hairline) 50%, transparent 50.1%),
+    linear-gradient(to bottom, transparent 49.9%, var(--line-hairline) 50%, transparent 50.1%);
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rec-dot {
+    animation: none;
+    opacity: 1;
+  }
+  .ir-photo,
+  .ir-wash,
+  .vf-bracket,
+  .vf-timestamp {
+    transition: none;
+  }
+  .vf-frame:hover .ir-photo,
+  .vf-frame:focus-within .ir-photo,
+  .vf-frame[data-locked="true"] .ir-photo {
+    transform: none;
+  }
+}
