@@ -350,24 +350,203 @@ html.dark .ir-wash {
   display: none;
 }
 
-/* Circular camera-iris reveal when toggling Day / Night Vision mode. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-@keyframes vision-iris-open {
-  from {
-    clip-path: circle(0px at var(--iris-x, 90%) var(--iris-y, 36px));
+/* Cinematic erase -> smoke -> reveal transition when toggling Day / Night Vision. */
+@keyframes vision-erase-page {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
   }
-  to {
-    clip-path: circle(var(--iris-radius, 1800px) at var(--iris-x, 90%) var(--iris-y, 36px));
+  100% {
+    opacity: 0.3;
+    filter: blur(6px);
+    transform: scale(0.985);
   }
 }
 
-.vision-transitioning::view-transition-new(root) {
-  animation: vision-iris-open 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes vision-emerge-page {
+  0% {
+    opacity: 0.25;
+    filter: blur(6px);
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+html.vision-erasing main {
+  animation: vision-erase-page 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+html.vision-emerging main {
+  animation: vision-emerge-page 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes erase-curtain-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-105%);
+  }
+  30% {
+    opacity: 0.96;
+    transform: translateX(0%);
+  }
+  58% {
+    opacity: 0.92;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(108%);
+  }
+}
+
+.vision-erase-curtain {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(22, 34, 48, 0.88) 18%,
+    rgba(11, 19, 28, 0.94) 50%,
+    rgba(22, 34, 48, 0.88) 82%,
+    transparent 100%
+  );
+  animation: erase-curtain-sweep 0.95s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.vision-smoke-stage[data-target="day"] .vision-erase-curtain {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(226, 236, 246, 0.88) 18%,
+    rgba(243, 247, 252, 0.95) 50%,
+    rgba(226, 236, 246, 0.88) 82%,
+    transparent 100%
+  );
+}
+
+.vision-smoke-cloud {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(42px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.vision-smoke-stage[data-target="night"] .vision-smoke-cloud {
+  background: radial-gradient(
+    circle,
+    rgba(110, 150, 138, 0.65) 0%,
+    rgba(28, 44, 58, 0.72) 45%,
+    transparent 76%
+  );
+}
+
+.vision-smoke-stage[data-target="day"] .vision-smoke-cloud {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(196, 214, 234, 0.78) 46%,
+    transparent 76%
+  );
+}
+
+@keyframes smoke-billow-left {
+  0% {
+    opacity: 0;
+    transform: translate(-30%, 24%) scale(0.7);
+  }
+  38% {
+    opacity: 0.95;
+    transform: translate(6%, -4%) scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(34%, -26%) scale(1.55);
+  }
+}
+
+@keyframes smoke-billow-right {
+  0% {
+    opacity: 0;
+    transform: translate(30%, 18%) scale(0.72);
+  }
+  40% {
+    opacity: 0.92;
+    transform: translate(-6%, -2%) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-32%, -28%) scale(1.58);
+  }
+}
+
+@keyframes smoke-mist-veil {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  58% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.vision-smoke-a {
+  width: 68vw;
+  height: 68vw;
+  top: -12%;
+  left: -18%;
+  animation: smoke-billow-left 0.98s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+.vision-smoke-b {
+  width: 72vw;
+  height: 72vw;
+  bottom: -18%;
+  right: -16%;
+  animation: smoke-billow-right 1.02s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.vision-smoke-c {
+  width: 60vw;
+  height: 60vw;
+  top: 18%;
+  left: 20%;
+  animation: smoke-billow-right 0.96s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.vision-smoke-d {
+  width: 64vw;
+  height: 64vw;
+  bottom: 0%;
+  left: -8%;
+  animation: smoke-billow-left 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.vision-smoke-mist {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 42, 56, 0.7) 0%,
+    rgba(10, 18, 28, 0.86) 100%
+  );
+  backdrop-filter: blur(8px);
+  animation: smoke-mist-veil 0.95s ease-in-out both;
+}
+
+.vision-smoke-stage[data-target="day"] .vision-smoke-mist {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 248, 253, 0.76) 0%,
+    rgba(218, 230, 242, 0.88) 100%
+  );
 }
 
 @keyframes vision-ring-flash {
@@ -404,7 +583,11 @@ html.dark .ir-wash {
   .vf-frame[data-locked="true"] .ir-photo {
     transform: none;
   }
-  .vision-transitioning::view-transition-new(root),
+  html.vision-erasing main,
+  html.vision-emerging main,
+  .vision-erase-curtain,
+  .vision-smoke-cloud,
+  .vision-smoke-mist,
   .vision-pulse-ring {
     animation: none;
   }

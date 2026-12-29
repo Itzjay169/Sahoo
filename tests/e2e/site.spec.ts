@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 test.describe("Sahoo Technology site", () => {
   test("renders detailed footer ONLY on /about and /contact", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("Kesora, Bhubaneswar");
+    await expect(page.locator("h1")).toContainText("Sharp CCTV installation for Kesora, Bhubaneswar.");
     await expect(page.getByTestId("detailed-footer")).toHaveCount(0);
+    await expect(page.locator("link[rel='icon']").first()).toHaveAttribute("href", /favicon\.ico|icon\.png/);
 
     await page.goto("/services");
     await expect(page.locator("h1")).toContainText("CCTV services");
@@ -85,6 +86,15 @@ test.describe("Sahoo Technology site", () => {
     const rail = page.getByRole("region", { name: "Scrollable CCTV services preview" });
     const canScroll = await rail.evaluate((el) => el.scrollWidth > el.clientWidth);
     expect(canScroll).toBe(true);
+
+    // Gallery is a grid on desktop and a sideways scroll rail on mobile only.
+    const gallery = page.getByRole("region", { name: "Camera feeds, cabinets, and racks gallery" });
+    const desktopOverflow = await gallery.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(desktopOverflow).toBeLessThanOrEqual(2);
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    const mobileCanScroll = await gallery.evaluate((el) => el.scrollWidth > el.clientWidth);
+    expect(mobileCanScroll).toBe(true);
   });
 
   test("keeps content visible and avoids horizontal overflow with reduced motion", async ({ page }) => {

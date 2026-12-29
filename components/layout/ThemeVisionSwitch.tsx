@@ -2,7 +2,7 @@
 
 import { Switch } from "@astryxdesign/core/Switch";
 import { Eye, Sun } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useVisionMode } from "@/components/ui/ThemeBridge";
 import { cn } from "@/lib/utils";
 
@@ -11,24 +11,18 @@ interface ThemeVisionSwitchProps {
 }
 
 // Header Day / Night Vision toggle powered by Astryx Switch and the shared VisionMode context;
-// triggers an animated circular lens-iris reveal from the switch center across the entire page.
+// triggers the erase -> smoke -> reveal transition with rotating Sun/Eye icons and pulse ring.
 export function ThemeVisionSwitch({ className }: ThemeVisionSwitchProps) {
   const { isNight, mounted, toggleVisionMode } = useVisionMode();
-  const containerRef = useRef<HTMLDivElement>(null);
   const [pulseKey, setPulseKey] = useState(0);
 
   const handleToggle = () => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    const origin = rect
-      ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
-      : undefined;
     setPulseKey((prev) => prev + 1);
-    toggleVisionMode(origin);
+    toggleVisionMode();
   };
 
   return (
     <div
-      ref={containerRef}
       className={cn(
         "relative inline-flex items-center gap-2 overflow-hidden rounded-sm border border-[var(--line-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 transition-colors duration-300",
         isNight && mounted && "border-[var(--ir-accent)]/45",
