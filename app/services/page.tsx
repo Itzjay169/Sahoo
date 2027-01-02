@@ -7,7 +7,7 @@ import { BUSINESS } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `Indoor dome cameras, outdoor bullet cameras, IP and HD systems, DVR/NVR setup, phone live viewing, repairs, and upgrades from ${BUSINESS.name}.`,
+  description: `Indoor dome cameras, outdoor bullet cameras, IP and HD systems, DVR/NVR setup, phone live viewing, repairs, upgrades, and biometric installation from ${BUSINESS.name}.`,
   alternates: { canonical: "/services" },
 };
 
@@ -27,9 +27,9 @@ export default function ServicesPage() {
             CCTV services and setup
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-            Seven focused services covering new indoor and outdoor camera
-            installations, DVR/NVR configuration, phone live viewing, fault
-            repair, and upgrades to existing systems.
+            Eight focused services covering indoor and outdoor CCTV camera
+            installations, DVR/NVR setup, phone live viewing, fault repair,
+            system upgrades, and biometric attendance installation.
           </p>
         </div>
       </section>

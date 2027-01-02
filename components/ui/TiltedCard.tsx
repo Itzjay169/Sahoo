@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import {
   useEffect,
   useRef,
@@ -613,17 +614,19 @@ const TiltedCard = ({
       >
         <div className="tilted-card__face tilted-card__front absolute inset-0 isolate overflow-hidden rounded-[var(--tc-radius)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]">
           {imageSrc && (
-            <img
-              className="pointer-events-none absolute block max-w-none object-cover"
+            <Image
+              className="pointer-events-none object-cover"
               src={imageSrc}
               alt={altText}
+              fill
+              unoptimized
               draggable={false}
+              sizes="(max-width: 1024px) 100vw, 42vw"
               style={
                 {
                   '--tc-depth': -24,
                   transform: LAYER_TRANSFORM,
-                  top: `-${bleed}px`,
-                  left: `-${bleed}px`,
+                  inset: `-${bleed}px`,
                   width: `calc(100% + ${bleed * 2}px)`,
                   height: `calc(100% + ${bleed * 2}px)`
                 } as CSSProperties

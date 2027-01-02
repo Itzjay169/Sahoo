@@ -30,6 +30,10 @@ export function ServicesPreview() {
 
     const children = Array.from(rail.children) as HTMLElement[];
     if (children.length === 0) return;
+    if (maxScroll > 0 && rail.scrollLeft >= maxScroll - 12) {
+      setActiveIndex(children.length - 1);
+      return;
+    }
     const railLeft = rail.scrollLeft + 24;
     let closest = 0;
     let minDist = Infinity;
@@ -81,8 +85,8 @@ export function ServicesPreview() {
               Cameras, recorders, and ongoing upkeep
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Swipe sideways to browse all seven surveillance services built
-              around your entry points, indoor lighting, and daily viewing.
+              Swipe sideways to browse all eight surveillance and biometric
+              services built around your entry points, lighting, and daily use.
             </p>
           </div>
 
@@ -136,7 +140,7 @@ export function ServicesPreview() {
                 spotlightColor={spotlightColor}
                 intensity={isNight ? 0.16 : 0.14}
                 borderGlow={0.45}
-                className="w-[84vw] max-w-[440px] shrink-0 snap-start rounded-sm border border-[var(--line-hairline)] p-5 transition-colors hover:border-[var(--line-strong)] sm:w-[390px] sm:p-6 lg:w-[410px]"
+                className="card-3d w-[84vw] max-w-[440px] shrink-0 snap-start rounded-sm border border-[var(--line-hairline)] border-t-2 border-t-[var(--brand-blue)] p-5 hover:border-[var(--brand-blue)] sm:w-[390px] sm:p-6 lg:w-[410px]"
                 style={
                   {
                     "--spotlight-card-surface": cardSurface,

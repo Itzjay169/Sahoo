@@ -57,14 +57,14 @@ export function ViewfinderFrame({
           <span aria-hidden="true" className="vf-bracket vf-tr" />
           <span aria-hidden="true" className="vf-bracket vf-bl" />
           <span aria-hidden="true" className="vf-bracket vf-br" />
-          <span className="vf-timestamp font-timestamp absolute top-3.5 left-4 inline-flex items-center gap-1.5 rounded-[2px] bg-[var(--overlay-scrim)] px-2 py-0.5 text-[11px] font-medium text-white">
+          <span className="vf-timestamp font-timestamp absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-[2px] bg-[var(--overlay-scrim)] px-2 py-0.5 text-[11px] font-medium text-white">
             <span
               aria-hidden="true"
               className="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--status-rec-photo)]"
             />
             {photo.timestamp}
           </span>
-          <span className="vf-timestamp font-timestamp absolute right-4 bottom-3.5 rounded-[2px] bg-[var(--overlay-scrim)] px-2 py-0.5 text-[11px] text-white">
+          <span className="vf-timestamp font-timestamp absolute right-5 bottom-5 rounded-[2px] bg-[var(--overlay-scrim)] px-2 py-0.5 text-[11px] text-white">
             {locked ? "LOCKED" : "AF"}
           </span>
         </span>

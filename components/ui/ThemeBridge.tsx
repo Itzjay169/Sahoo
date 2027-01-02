@@ -58,8 +58,9 @@ export function useVisionMode() {
   return { mode, isNight, mounted, isTransitioning, setVisionMode, toggleVisionMode };
 }
 
-// Orchestrates the cinematic erase -> smoke veil -> rising theme reveal animation when toggling
-// Day / Night Vision, keeping GPU work light on mobile and skipping under prefers-reduced-motion.
+// Runs the clean 3-stage Day / Night Vision transition:
+// optical erase sweep -> wispy drifting smoke plumes -> new theme rising smoothly into view.
+// Avoids full-screen opaque backdrop blur so mid-range phones stay smooth and plumes read clearly.
 function AstryxThemeSync({ children }: { children: ReactNode }) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useHasMounted();
@@ -117,22 +118,19 @@ function AstryxThemeSync({ children }: { children: ReactNode }) {
       setRunId((prev) => prev + 1);
       setPhase("active");
 
-      // Phase 1 (0-340ms): erase curtain wipes out the outgoing view as smoke rolls in.
       root.classList.remove("vision-emerging");
       root.classList.add("vision-erasing");
 
-      // Phase 2 (~340ms): flip theme seamlessly beneath thick smoke clouds.
       swapTimerRef.current = window.setTimeout(() => {
         commit();
         root.classList.remove("vision-erasing");
         root.classList.add("vision-emerging");
-      }, 340);
+      }, 360);
 
-      // Phase 3 (~1050ms): clear smoke overlay and reveal controls cleanly.
       endTimerRef.current = window.setTimeout(() => {
         setPhase("idle");
         root.classList.remove("vision-emerging");
-      }, 1050);
+      }, 1020);
     },
     [setTheme],
   );
@@ -151,15 +149,12 @@ function AstryxThemeSync({ children }: { children: ReactNode }) {
             data-target={targetMode}
             className="vision-smoke-stage pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
           >
-            {/* Erase sweep curtain */}
-            <div className="vision-erase-curtain absolute inset-0" />
-            {/* Layered drifting smoke plumes */}
-            <div className="vision-smoke-cloud vision-smoke-a" />
-            <div className="vision-smoke-cloud vision-smoke-b" />
-            <div className="vision-smoke-cloud vision-smoke-c" />
-            <div className="vision-smoke-cloud vision-smoke-d" />
-            {/* Soft mist grain wash */}
-            <div className="vision-smoke-mist absolute inset-0" />
+            <div className="vision-erase-beam" />
+            <div className="vision-puff vision-puff-1" />
+            <div className="vision-puff vision-puff-2" />
+            <div className="vision-puff vision-puff-3" />
+            <div className="vision-puff vision-puff-4" />
+            <div className="vision-puff vision-puff-5" />
           </div>
         )}
       </Theme>

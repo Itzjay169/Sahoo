@@ -43,6 +43,10 @@ test.describe("Sahoo Technology site", () => {
   test("interactive coverage planner toggles presets and cameras via keyboard", async ({ page }) => {
     await page.goto("/services");
     await expect(page.getByRole("region", { name: "Scrollable CCTV service catalogue" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Biometric" })).toBeVisible();
+    await page.getByRole("tab", { name: "Biometric" }).click();
+    await expect(page.getByRole("tab", { name: "Biometric" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("heading", { name: "Biometric installation" })).toBeInViewport();
     await page.getByRole("tab", { name: "Shop" }).click();
     await expect(page.getByText("Shop camera points")).toBeVisible();
 
@@ -74,6 +78,9 @@ test.describe("Sahoo Technology site", () => {
 
     await page.getByRole("button", { name: /Send enquiry/i }).click();
     await expect(page.getByRole("status").filter({ hasText: "Priya Mohanty" })).toBeVisible();
+
+    await page.goto("/contact?service=biometric-installation");
+    await expect(page.locator("input[name='service']")).toHaveValue("biometric-installation");
   });
 
   test("WhatsApp links open with drafted enquiry message and Home services scroll horizontally", async ({ page }) => {

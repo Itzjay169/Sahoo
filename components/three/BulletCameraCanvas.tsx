@@ -102,11 +102,11 @@ export function BulletCameraCanvas() {
         pointerRef.current.x = 0.18;
         pointerRef.current.y = 0.08;
       }}
-      className="relative h-full w-full touch-pan-y overflow-hidden border border-[var(--line-hairline)] bg-[var(--bg-sunken)]"
+      className="camera-studio relative h-full w-full touch-pan-y overflow-hidden rounded-sm border border-[var(--line-strong)]"
       role="img"
       aria-label="Interactive 3D bullet CCTV camera with wall mount, sunshade, glass lens, infrared LED ring, and field-of-view cone"
     >
-      <div aria-hidden="true" className="lens-reticle pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="lens-reticle-light pointer-events-none absolute inset-0" />
       <span aria-hidden="true" className="vf-bracket vf-tl z-10" />
       <span aria-hidden="true" className="vf-bracket vf-tr z-10" />
       <span aria-hidden="true" className="vf-bracket vf-bl z-10" />
@@ -130,7 +130,7 @@ export function BulletCameraCanvas() {
         </Canvas>
       </CanvasErrorBoundary>
 
-      <div className="font-timestamp pointer-events-none absolute right-4 bottom-3.5 left-4 flex items-center justify-between text-[11px] text-[var(--ink-secondary)]">
+      <div className="font-timestamp pointer-events-none absolute right-5 bottom-4 left-5 flex items-center justify-between text-[11px] text-white/85">
         <span className="inline-flex items-center gap-1.5">
           <span
             aria-hidden="true"

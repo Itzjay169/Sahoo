@@ -23,7 +23,7 @@ Production website for **Sahoo Technology**, a CCTV surveillance sales, installa
 |---|---|---|
 | `/` | Asymmetric hero with interactive 3D bullet CCTV camera, `SpotlightCard` services preview, pinned 5-step installation sequence, Focus-Pull gallery, CTA band | No |
 | `/about` | Business details, `TiltedCard` real equipment frames, owner block (`Omm Prakash Sahoo`, phone, email), 3 working principles, Visit Us lazy-loaded Google Map & directions | Yes |
-| `/services` | All 7 services (who it suits, what is included, `/contact?service=slug` link), interactive SVG Coverage Planner (Home / Shop / Office, labelled as an illustration), FAQ accordion, CTA band | No |
+| `/services` | All 8 services including biometric installation (who it suits, what is included, `/contact?service=slug` link), interactive SVG Coverage Planner (Home / Shop / Office, labelled as an illustration), FAQ accordion, CTA band | No |
 | `/contact` | Shared Zod v4 enquiry form via Resend, Call / WhatsApp / Email / Directions cards, lazy-loaded Google Map at listing coordinates | Yes |
 | `/api/contact` | POST handler with payload cap, sliding-window IP rate limiter, honeypot, min fill time, Zod v4 validation, and React Email delivery via Resend | — |
 

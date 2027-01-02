@@ -1,4 +1,4 @@
-/* hallmark-audit: sahoo-technology · seen-through-the-lens · day/night optical theme · waivers: 48(react-bits internal masks) */
+/* hallmark-audit: sahoo-technology · vibrant-brand-optics · day/night optical theme · waivers: 48(react-bits internal masks) */
 @layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
@@ -12,78 +12,101 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Sahoo Technology optical design tokens sampled from the business logo:
- * navy #002858, shield blue #1070D0, signal orange #C85000 / #F57000, cool slate neutrals.
- * Red (#D12026 / #FF4448) is reserved strictly for the REC indicator dot and error states.
+ * Vibrant Sahoo Technology palette drawn directly from the business banner:
+ * Deep Cobalt Navy (#072447), Royal Shield Blue (#0C6FD8), Warm Signal Orange (#E05A00 / #FF7E1A),
+ * Warm Amber Highlight (#FFB347), crisp ice-blue tinted surfaces, and rich navy showcase bands.
+ * Red (#D12026 / #FF474D) is reserved strictly for the blinking REC dot and form errors.
  */
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #f3f6fa;
-    --bg-surface: #fafcff;
-    --bg-sunken: #e6edf5;
-    --bg-elevated: #f7faff;
-    --ink-primary: #0a1a2b;
-    --ink-secondary: #374a5e;
-    --ink-muted: #4b6075;
-    --brand-navy: #002858;
-    --brand-blue: #1070d0;
-    --brand-accent: #c24c00;
-    --brand-accent-strong: #9e3d00;
-    --brand-accent-rule: #f57000;
+    --bg-canvas: #eef3fb;
+    --bg-surface: #ffffff;
+    --bg-sunken: #dce7f7;
+    --bg-elevated: #f6f9ff;
+    --bg-band-navy: #072447;
+    --bg-band-blue: #0b4280;
+    --bg-band-ink: #f4f8ff;
+    --bg-band-muted: #bcd0ea;
+    --bg-band-card: #0e325c;
+    --bg-band-line: rgba(130, 178, 232, 0.28);
+    --bg-footer: #051830;
+    --bg-footer-ink: #eef4fc;
+    --bg-footer-muted: #b4c8e2;
+    --ink-primary: #062040;
+    --ink-secondary: #2c435f;
+    --ink-muted: #455d7a;
+    --brand-navy: #073161;
+    --brand-blue: #0c6fd8;
+    --brand-accent: #d95600;
+    --brand-accent-strong: #a94000;
+    --brand-accent-rule: #ff7e1a;
+    --brand-amber: #ffab40;
     --brand-on-primary: #f6f9fc;
-    --brand-on-accent: #fafcff;
-    --brand-whatsapp: #0e7a4b;
-    --brand-whatsapp-border: #0b613c;
-    --brand-whatsapp-text: #fafcff;
-    --ir-tint: rgba(16, 112, 208, 0.14);
-    --ir-cone: rgba(16, 112, 208, 0.16);
-    --ir-accent: #0f7648;
+    --brand-on-accent: #ffffff;
+    --brand-whatsapp: #0d8247;
+    --brand-whatsapp-border: #0a6838;
+    --brand-whatsapp-text: #ffffff;
+    --ir-tint: rgba(12, 111, 216, 0.16);
+    --ir-cone: rgba(12, 111, 216, 0.18);
+    --ir-accent: #0f7a49;
     --ir-wash-top: rgba(66, 200, 118, 0.14);
     --ir-wash-bottom: rgba(30, 130, 74, 0.08);
-    --overlay-scrim: rgba(8, 16, 26, 0.84);
-    --line-hairline: #c4d2e0;
-    --line-strong: #8fa4ba;
+    --overlay-scrim: rgba(5, 18, 36, 0.86);
+    --line-hairline: #bccde3;
+    --line-strong: #7e9ec4;
     --status-rec: #d12026;
     --status-rec-photo: #ff474d;
     --status-error: #b8191f;
     --status-error-bg: #fcebeb;
     --status-success: #0b5d47;
     --status-success-bg: #e7f5f0;
-    --focus-ring: #1070d0;
-    --logo-plate-bg: #fafcff;
-    --header-bg: rgba(243, 246, 250, 0.92);
-    --vf-lock-color: #f57000;
+    --focus-ring: #0c6fd8;
+    --logo-plate-bg: #ffffff;
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --vf-lock-color: #ff7e1a;
+    --studio-bg-a: #0d3a70;
+    --studio-bg-b: #061b36;
   }
 
   html[data-theme="dark"],
   html.dark {
     color-scheme: dark;
-    --bg-canvas: #091119;
-    --bg-surface: #101b26;
-    --bg-sunken: #060b11;
-    --bg-elevated: #142230;
-    --ink-primary: #e6f0ea;
-    --ink-secondary: #b5c6be;
-    --ink-muted: #93aba0;
-    --brand-navy: #63b0ff;
-    --brand-blue: #52a4f5;
-    --brand-accent: #ff8e38;
-    --brand-accent-strong: #ffa661;
+    --bg-canvas: #051018;
+    --bg-surface: #0a1b26;
+    --bg-sunken: #07141d;
+    --bg-elevated: #0f2533;
+    --bg-band-navy: #04131c;
+    --bg-band-blue: #0b2d3f;
+    --bg-band-ink: #e8f4ee;
+    --bg-band-muted: #9ac2b1;
+    --bg-band-card: #0c2330;
+    --bg-band-line: rgba(88, 224, 146, 0.24);
+    --bg-footer: #030b11;
+    --bg-footer-ink: #e6f2ec;
+    --bg-footer-muted: #93b3a5;
+    --ink-primary: #ebf5f0;
+    --ink-secondary: #b4cec2;
+    --ink-muted: #8caea0;
+    --brand-navy: #63b8ff;
+    --brand-blue: #46a6ff;
+    --brand-accent: #ff8c33;
+    --brand-accent-strong: #ffaa63;
     --brand-accent-rule: #ff8a2b;
-    --brand-on-primary: #07121e;
-    --brand-on-accent: #140c03;
-    --brand-whatsapp: #0f7f4f;
-    --brand-whatsapp-border: #17a065;
+    --brand-amber: #ffbe5c;
+    --brand-on-primary: #04121f;
+    --brand-on-accent: #180b01;
+    --brand-whatsapp: #129153;
+    --brand-whatsapp-border: #25b86f;
     --brand-whatsapp-text: #f7fbf8;
-    --ir-tint: rgba(94, 226, 142, 0.14);
-    --ir-cone: rgba(94, 226, 142, 0.22);
+    --ir-tint: rgba(78, 230, 145, 0.16);
+    --ir-cone: rgba(78, 230, 145, 0.24);
     --ir-accent: #5ee28e;
     --ir-wash-top: rgba(66, 200, 118, 0.16);
     --ir-wash-bottom: rgba(30, 130, 74, 0.09);
-    --overlay-scrim: rgba(5, 11, 17, 0.88);
-    --line-hairline: #223547;
-    --line-strong: #39556d;
+    --overlay-scrim: rgba(4, 11, 17, 0.9);
+    --line-hairline: #1c3648;
+    --line-strong: #325972;
     --status-rec: #ff474d;
     --status-rec-photo: #ff474d;
     --status-error: #ff7a7f;
@@ -92,8 +115,10 @@
     --status-success-bg: #0c261d;
     --focus-ring: #5ee28e;
     --logo-plate-bg: #f6f9fc;
-    --header-bg: rgba(9, 17, 25, 0.92);
+    --header-bg: rgba(7, 20, 29, 0.94);
     --vf-lock-color: #5ee28e;
+    --studio-bg-a: #0c2c38;
+    --studio-bg-b: #040f16;
   }
 
   html {
@@ -132,7 +157,7 @@
   button:disabled,
   input:disabled,
   textarea:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
@@ -183,11 +208,11 @@ html.dark .about-tilt-card img {
   filter: grayscale(100%) contrast(1.09) brightness(0.92);
 }
 
-/* Ensure primary Astryx buttons pick up the Sahoo navy brand fill over neutral theme defaults. */
+/* Ensure primary Astryx buttons adopt the Sahoo brand fill over neutral theme defaults. */
 [data-astryx-theme="neutral"] button[data-variant="primary"],
 [data-astryx-theme="neutral"] button[type="submit"] {
-  background-color: var(--brand-navy);
-  color: var(--brand-on-primary);
+  background-color: var(--brand-accent);
+  color: var(--brand-on-accent);
 }
 
 @layer utilities {
@@ -200,6 +225,55 @@ html.dark .about-tilt-card img {
     font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Prevent Astryx :where(p) base color from darkening text inside dark navy brand bands. */
+footer[data-testid="detailed-footer"] p,
+.cta-band-surface p {
+  color: inherit;
+}
+
+/* Camera studio backdrop for the 3D bullet camera showcase frame. */
+.camera-studio {
+  background: radial-gradient(
+    circle at 60% 42%,
+    var(--studio-bg-a) 0%,
+    var(--studio-bg-b) 78%
+  );
+}
+
+/* Hero subtle brand wash so the page carries unmistakable cobalt and amber warmth. */
+.hero-backdrop {
+  background:
+    radial-gradient(circle at 88% 24%, rgba(12, 111, 216, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 12% 86%, rgba(255, 126, 26, 0.12) 0%, transparent 42%),
+    var(--bg-canvas);
+}
+
+html[data-theme="dark"] .hero-backdrop,
+html.dark .hero-backdrop {
+  background:
+    radial-gradient(circle at 84% 26%, rgba(78, 230, 145, 0.12) 0%, transparent 44%),
+    radial-gradient(circle at 10% 84%, rgba(255, 138, 43, 0.1) 0%, transparent 40%),
+    var(--bg-canvas);
+}
+
+/* Deep royal blue gradient surface for closing CTA bands. */
+.cta-band-surface {
+  background: linear-gradient(120deg, var(--bg-band-navy) 0%, var(--bg-band-blue) 100%);
+}
+
+/* Subtle 3D lift on interactive service cards and action blocks. */
+.card-3d {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+  transform: perspective(1100px) translateZ(0);
+}
+
+.card-3d:hover {
+  transform: perspective(1100px) translateY(-4px) rotateX(1.2deg);
+  box-shadow: 0 22px 42px -24px rgba(7, 36, 71, 0.36);
 }
 
 /* Camera infrared filter applied to surveillance photographs in Night Vision mode. */
@@ -250,7 +324,7 @@ html.dark .ir-wash {
   height: 18px;
   border-color: var(--brand-blue);
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.85;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     opacity 0.25s ease;
@@ -291,22 +365,22 @@ html.dark .ir-wash {
 .vf-frame:hover .vf-tl,
 .vf-frame:focus-within .vf-tl,
 .vf-frame[data-locked="true"] .vf-tl {
-  transform: translate(6px, 6px);
+  transform: translate(5px, 5px);
 }
 .vf-frame:hover .vf-tr,
 .vf-frame:focus-within .vf-tr,
 .vf-frame[data-locked="true"] .vf-tr {
-  transform: translate(-6px, 6px);
+  transform: translate(-5px, 5px);
 }
 .vf-frame:hover .vf-bl,
 .vf-frame:focus-within .vf-bl,
 .vf-frame[data-locked="true"] .vf-bl {
-  transform: translate(6px, -6px);
+  transform: translate(5px, -5px);
 }
 .vf-frame:hover .vf-br,
 .vf-frame:focus-within .vf-br,
 .vf-frame[data-locked="true"] .vf-br {
-  transform: translate(-6px, -6px);
+  transform: translate(-5px, -5px);
 }
 
 .vf-frame:hover .ir-photo,
@@ -316,7 +390,7 @@ html.dark .ir-wash {
 }
 
 .vf-timestamp {
-  opacity: 0.78;
+  opacity: 0.88;
   transform: translateY(0);
   transition: opacity 0.24s ease, transform 0.24s ease;
 }
@@ -325,17 +399,26 @@ html.dark .ir-wash {
 .vf-frame:focus-within .vf-timestamp,
 .vf-frame[data-locked="true"] .vf-timestamp {
   opacity: 1;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
-/* Fine optical lens ring pattern used sparingly on the hero and CTA backdrops. */
+/* Fine optical lens ring pattern used on navy contrast bands and studio viewports. */
 .lens-reticle {
   background-image:
     radial-gradient(circle at center, transparent 118px, var(--line-hairline) 119px, transparent 120px),
     radial-gradient(circle at center, transparent 210px, var(--line-hairline) 211px, transparent 212px),
     linear-gradient(to right, transparent 49.9%, var(--line-hairline) 50%, transparent 50.1%),
     linear-gradient(to bottom, transparent 49.9%, var(--line-hairline) 50%, transparent 50.1%);
-  opacity: 0.35;
+  opacity: 0.28;
+}
+
+.lens-reticle-light {
+  background-image:
+    radial-gradient(circle at center, transparent 130px, rgba(110, 178, 255, 0.24) 131px, transparent 132px),
+    radial-gradient(circle at center, transparent 235px, rgba(110, 178, 255, 0.16) 236px, transparent 237px),
+    linear-gradient(to right, transparent 49.9%, rgba(110, 178, 255, 0.14) 50%, transparent 50.1%),
+    linear-gradient(to bottom, transparent 49.9%, rgba(110, 178, 255, 0.14) 50%, transparent 50.1%);
+  opacity: 0.65;
 }
 
 /* Smooth scrollbar-free horizontal snap rails for Home and Services carousels. */
@@ -350,208 +433,199 @@ html.dark .ir-wash {
   display: none;
 }
 
-/* Cinematic erase -> smoke -> reveal transition when toggling Day / Night Vision. */
-@keyframes vision-erase-page {
+/*
+ * Crisp 3-stage Day / Night Vision transition:
+ * 1) Outgoing page wipes away cleanly (clip-path sweep with glowing seam edge)
+ * 2) Distinct feathered smoke plumes roll & curl across the seam (never a flat dark screen)
+ * 3) Newly switched page rises smoothly into place as the smoke clears outward
+ */
+@keyframes vision-page-erase {
   0% {
     opacity: 1;
-    filter: blur(0px);
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
   100% {
-    opacity: 0.3;
-    filter: blur(6px);
-    transform: scale(0.985);
+    opacity: 0.25;
+    transform: translateY(-10px) scale(0.985);
   }
 }
 
-@keyframes vision-emerge-page {
+@keyframes vision-page-rise {
   0% {
-    opacity: 0.25;
-    filter: blur(6px);
-    transform: translateY(14px) scale(0.99);
+    opacity: 0.35;
+    transform: translateY(18px) scale(0.988);
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(0) scale(1);
   }
 }
 
 html.vision-erasing main {
-  animation: vision-erase-page 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: vision-page-erase 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 html.vision-emerging main {
-  animation: vision-emerge-page 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: vision-page-rise 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes erase-curtain-sweep {
+@keyframes erase-beam-sweep {
   0% {
+    transform: translateX(-110%) skewX(-12deg);
     opacity: 0;
-    transform: translateX(-105%);
   }
-  30% {
-    opacity: 0.96;
-    transform: translateX(0%);
+  18% {
+    opacity: 1;
   }
-  58% {
-    opacity: 0.92;
-    transform: translateX(0%);
+  75% {
+    opacity: 0.9;
   }
   100% {
+    transform: translateX(120vw) skewX(-12deg);
     opacity: 0;
-    transform: translateX(108%);
   }
 }
 
-.vision-erase-curtain {
+.vision-erase-beam {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 34vw;
+  min-width: 180px;
   background: linear-gradient(
-    105deg,
+    90deg,
     transparent 0%,
-    rgba(22, 34, 48, 0.88) 18%,
-    rgba(11, 19, 28, 0.94) 50%,
-    rgba(22, 34, 48, 0.88) 82%,
-    transparent 100%
+    rgba(12, 111, 216, 0.22) 38%,
+    rgba(255, 138, 43, 0.58) 54%,
+    rgba(255, 255, 255, 0.72) 57%,
+    transparent 82%
   );
-  animation: erase-curtain-sweep 0.95s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: erase-beam-sweep 0.72s cubic-bezier(0.55, 0.08, 0.3, 1) both;
 }
 
-.vision-smoke-stage[data-target="day"] .vision-erase-curtain {
+.vision-smoke-stage[data-target="night"] .vision-erase-beam {
   background: linear-gradient(
-    105deg,
+    90deg,
     transparent 0%,
-    rgba(226, 236, 246, 0.88) 18%,
-    rgba(243, 247, 252, 0.95) 50%,
-    rgba(226, 236, 246, 0.88) 82%,
-    transparent 100%
+    rgba(4, 18, 28, 0.4) 30%,
+    rgba(78, 230, 145, 0.65) 53%,
+    rgba(230, 255, 240, 0.72) 56%,
+    transparent 82%
   );
 }
 
-.vision-smoke-cloud {
+.vision-puff {
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
-  filter: blur(42px);
   opacity: 0;
   will-change: transform, opacity;
+  filter: blur(22px);
 }
 
-.vision-smoke-stage[data-target="night"] .vision-smoke-cloud {
+/* Wispy contrasting smoke colors so plumes read clearly over both Day and Night pages */
+.vision-smoke-stage[data-target="night"] .vision-puff {
   background: radial-gradient(
-    circle,
-    rgba(110, 150, 138, 0.65) 0%,
-    rgba(28, 44, 58, 0.72) 45%,
-    transparent 76%
+    circle at 46% 46%,
+    rgba(182, 224, 210, 0.72) 0%,
+    rgba(80, 138, 128, 0.58) 38%,
+    rgba(14, 34, 46, 0.38) 68%,
+    transparent 82%
   );
 }
 
-.vision-smoke-stage[data-target="day"] .vision-smoke-cloud {
+.vision-smoke-stage[data-target="day"] .vision-puff {
   background: radial-gradient(
-    circle,
+    circle at 50% 45%,
     rgba(255, 255, 255, 0.92) 0%,
-    rgba(196, 214, 234, 0.78) 46%,
-    transparent 76%
+    rgba(195, 218, 242, 0.76) 40%,
+    rgba(255, 198, 145, 0.25) 68%,
+    transparent 84%
   );
 }
 
-@keyframes smoke-billow-left {
+@keyframes puff-drift-up {
   0% {
     opacity: 0;
-    transform: translate(-30%, 24%) scale(0.7);
+    transform: translate3d(-18%, 26%, 0) scale(0.55) rotate(-8deg);
   }
-  38% {
-    opacity: 0.95;
-    transform: translate(6%, -4%) scale(1.22);
+  32% {
+    opacity: 0.94;
+    transform: translate3d(2%, 0%, 0) scale(1.08) rotate(4deg);
+  }
+  65% {
+    opacity: 0.76;
+    transform: translate3d(14%, -14%, 0) scale(1.32) rotate(12deg);
   }
   100% {
     opacity: 0;
-    transform: translate(34%, -26%) scale(1.55);
+    transform: translate3d(28%, -34%, 0) scale(1.62) rotate(22deg);
   }
 }
 
-@keyframes smoke-billow-right {
+@keyframes puff-drift-cross {
   0% {
     opacity: 0;
-    transform: translate(30%, 18%) scale(0.72);
-  }
-  40% {
-    opacity: 0.92;
-    transform: translate(-6%, -2%) scale(1.25);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-32%, -28%) scale(1.58);
-  }
-}
-
-@keyframes smoke-mist-veil {
-  0% {
-    opacity: 0;
+    transform: translate3d(22%, 18%, 0) scale(0.58) rotate(10deg);
   }
   35% {
-    opacity: 0.85;
+    opacity: 0.9;
+    transform: translate3d(-4%, -2%, 0) scale(1.12) rotate(-4deg);
   }
-  58% {
-    opacity: 0.82;
+  68% {
+    opacity: 0.68;
+    transform: translate3d(-18%, -18%, 0) scale(1.38) rotate(-14deg);
   }
   100% {
     opacity: 0;
+    transform: translate3d(-32%, -36%, 0) scale(1.65) rotate(-20deg);
   }
 }
 
-.vision-smoke-a {
-  width: 68vw;
-  height: 68vw;
-  top: -12%;
-  left: -18%;
-  animation: smoke-billow-left 0.98s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+.vision-puff-1 {
+  width: 46vmax;
+  height: 36vmax;
+  top: 8%;
+  left: -10%;
+  animation: puff-drift-up 0.98s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
 }
 
-.vision-smoke-b {
-  width: 72vw;
-  height: 72vw;
-  bottom: -18%;
-  right: -16%;
-  animation: smoke-billow-right 1.02s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+.vision-puff-2 {
+  width: 48vmax;
+  height: 38vmax;
+  top: 32%;
+  right: -12%;
+  animation: puff-drift-cross 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
-.vision-smoke-c {
-  width: 60vw;
-  height: 60vw;
-  top: 18%;
-  left: 20%;
-  animation: smoke-billow-right 0.96s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+.vision-puff-3 {
+  width: 44vmax;
+  height: 34vmax;
+  bottom: -6%;
+  left: 16%;
+  animation: puff-drift-up 0.96s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-.vision-smoke-d {
-  width: 64vw;
-  height: 64vw;
-  bottom: 0%;
-  left: -8%;
-  animation: smoke-billow-left 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+.vision-puff-4 {
+  width: 42vmax;
+  height: 30vmax;
+  top: -8%;
+  right: 18%;
+  animation: puff-drift-cross 0.94s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
-.vision-smoke-mist {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(28, 42, 56, 0.7) 0%,
-    rgba(10, 18, 28, 0.86) 100%
-  );
-  backdrop-filter: blur(8px);
-  animation: smoke-mist-veil 0.95s ease-in-out both;
-}
-
-.vision-smoke-stage[data-target="day"] .vision-smoke-mist {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(244, 248, 253, 0.76) 0%,
-    rgba(218, 230, 242, 0.88) 100%
-  );
+.vision-puff-5 {
+  width: 50vmax;
+  height: 36vmax;
+  top: 22%;
+  left: 24%;
+  animation: puff-drift-up 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @keyframes vision-ring-flash {
   0% {
-    opacity: 0.7;
+    opacity: 0.78;
     box-shadow: inset 0 0 0 2px var(--focus-ring);
   }
   100% {
@@ -575,19 +649,20 @@ html.vision-emerging main {
   .ir-photo,
   .ir-wash,
   .vf-bracket,
-  .vf-timestamp {
+  .vf-timestamp,
+  .card-3d {
     transition: none;
   }
   .vf-frame:hover .ir-photo,
   .vf-frame:focus-within .ir-photo,
-  .vf-frame[data-locked="true"] .ir-photo {
+  .vf-frame[data-locked="true"] .ir-photo,
+  .card-3d:hover {
     transform: none;
   }
   html.vision-erasing main,
   html.vision-emerging main,
-  .vision-erase-curtain,
-  .vision-smoke-cloud,
-  .vision-smoke-mist,
+  .vision-erase-beam,
+  .vision-puff,
   .vision-pulse-ring {
     animation: none;
   }

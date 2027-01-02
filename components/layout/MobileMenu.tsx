@@ -2,7 +2,7 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { Drawer, DrawerHeader } from "@astryxdesign/core/Drawer";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -41,16 +41,8 @@ export function MobileMenu() {
             title={BUSINESS.name}
             onOpenChange={setIsOpen}
           />
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--line-hairline)] pb-4">
+          <div className="flex items-center border-b border-[var(--line-hairline)] pb-4">
             <BrandLogo size="header" />
-            <Button
-              label="Close menu"
-              variant="ghost"
-              size="sm"
-              isIconOnly
-              icon={<X className="h-4 w-4" />}
-              onClick={() => setIsOpen(false)}
-            />
           </div>
 
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">

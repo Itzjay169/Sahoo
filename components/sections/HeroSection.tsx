@@ -28,7 +28,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Introduction"
-      className="relative overflow-hidden border-b border-[var(--line-hairline)] bg-[var(--bg-canvas)]"
+      className="hero-backdrop relative overflow-hidden border-b border-[var(--line-hairline)]"
     >
       <div
         aria-hidden="true"

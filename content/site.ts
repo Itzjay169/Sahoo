@@ -22,7 +22,8 @@ export interface ServiceItem {
     | "dvr-nvr-setup"
     | "phone-viewing"
     | "repair-maintenance"
-    | "system-upgrades";
+    | "system-upgrades"
+    | "biometric-installation";
   title: string;
   shortTitle: string;
   summary: string;
@@ -208,6 +209,17 @@ export const PHOTOS: Record<string, SitePhoto> = {
     timestamp: "CH-07 · DIAG",
     cameraLabel: "CAM 07",
   },
+  biometricBanner: {
+    id: "biometricBanner",
+    src: "/images/sahoo-biometric-banner-detail.png",
+    width: 640,
+    height: 480,
+    alt: "Biometric section from the Sahoo Technology banner displaying a face recognition, fingerprint, card, and attendance terminal.",
+    caption:
+      "Biometric attendance section from the Sahoo Technology banner covering face recognition, fingerprint, and card terminals.",
+    timestamp: "CH-08 · BIO",
+    cameraLabel: "CAM 08",
+  },
 } as const;
 
 export const GALLERY_PHOTOS: readonly SitePhoto[] = [
@@ -325,6 +337,21 @@ export const SERVICES: readonly ServiceItem[] = [
     ],
     photoId: "vigiVenue",
     channelCode: "SVC-07",
+  },
+  {
+    slug: "biometric-installation",
+    title: "Biometric installation",
+    shortTitle: "Biometric",
+    summary:
+      "Wall-mounted face recognition, fingerprint, card, and biometric attendance machines wired for everyday staff entry and attendance tracking.",
+    suits: "Offices, shops, schools, clinics, and staffed workplaces",
+    included: [
+      "Entry-point placement check for lighting, mounting height, and power socket access",
+      "Device mounting, neat power and network cable routing, and network link setup",
+      "Basic walkthrough for enrolling users and viewing attendance logs on the terminal",
+    ],
+    photoId: "biometricBanner",
+    channelCode: "SVC-08",
   },
 ] as const;
 

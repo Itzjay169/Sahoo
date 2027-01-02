@@ -120,24 +120,24 @@ export function AboutSections() {
       {/* Owner block intentionally omits any portrait because no photo of the owner was supplied */}
       <section
         aria-labelledby="owner-heading"
-        className="border-b border-[var(--line-hairline)] bg-[var(--bg-surface)] py-14 lg:py-20"
+        className="border-b border-[var(--bg-band-line)] bg-[var(--bg-band-navy)] py-14 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 border-l-4 border-[var(--brand-accent-rule)] bg-[var(--bg-canvas)] p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 border-l-4 border-[var(--brand-accent-rule)] bg-[var(--bg-band-card)] p-7 shadow-xl sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--line-hairline)] bg-[var(--bg-surface)] text-[var(--brand-navy)]">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--bg-band-line)] bg-white/10 text-[var(--brand-amber)]">
                 <UserRound className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2
                 id="owner-heading"
-                className="font-display mt-4 text-2xl font-extrabold text-[var(--ink-primary)] sm:text-3xl"
+                className="font-display mt-4 text-2xl font-extrabold text-[var(--bg-band-ink)] sm:text-3xl"
               >
                 {BUSINESS.ownerName}
               </h2>
-              <p className="mt-1 text-sm font-medium text-[var(--ink-muted)]">
+              <p className="mt-1 text-sm font-medium text-[var(--brand-amber)]">
                 Owner, {BUSINESS.name}
               </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--bg-band-muted)] sm:text-base">
                 Speak directly with {BUSINESS.ownerName} to arrange a site
                 visit, discuss camera coverage, or report an issue with an
                 existing recorder or cable run.
@@ -147,14 +147,14 @@ export function AboutSections() {
             <div className="flex flex-col gap-4 lg:col-span-6">
               <a
                 href={BUSINESS.phoneHref}
-                className="flex items-center gap-3 border border-[var(--line-hairline)] bg-[var(--bg-surface)] px-5 py-4 transition-colors hover:border-[var(--brand-navy)]"
+                className="flex items-center gap-3 border border-[var(--bg-band-line)] bg-white/5 px-5 py-4 transition-colors hover:border-[var(--brand-accent-rule)] hover:bg-white/10"
               >
-                <Phone className="h-5 w-5 shrink-0 text-[var(--brand-accent)]" aria-hidden="true" />
+                <Phone className="h-5 w-5 shrink-0 text-[var(--brand-amber)]" aria-hidden="true" />
                 <div>
-                  <span className="block text-xs text-[var(--ink-muted)]">
+                  <span className="block text-xs text-[var(--bg-band-muted)]">
                     Phone
                   </span>
-                  <span className="text-base font-semibold text-[var(--ink-primary)]">
+                  <span className="text-base font-semibold text-[var(--bg-band-ink)]">
                     {BUSINESS.phoneDisplay}
                   </span>
                 </div>
@@ -162,14 +162,14 @@ export function AboutSections() {
 
               <a
                 href={BUSINESS.emailHref}
-                className="flex items-center gap-3 border border-[var(--line-hairline)] bg-[var(--bg-surface)] px-5 py-4 transition-colors hover:border-[var(--brand-navy)]"
+                className="flex items-center gap-3 border border-[var(--bg-band-line)] bg-white/5 px-5 py-4 transition-colors hover:border-[#63b8ff] hover:bg-white/10"
               >
-                <Mail className="h-5 w-5 shrink-0 text-[var(--brand-navy)]" aria-hidden="true" />
+                <Mail className="h-5 w-5 shrink-0 text-[#63b8ff]" aria-hidden="true" />
                 <div className="min-w-0">
-                  <span className="block text-xs text-[var(--ink-muted)]">
+                  <span className="block text-xs text-[var(--bg-band-muted)]">
                     Email
                   </span>
-                  <span className="block break-all text-base font-semibold text-[var(--ink-primary)]">
+                  <span className="block break-all text-base font-semibold text-[var(--bg-band-ink)]">
                     {BUSINESS.email}
                   </span>
                 </div>

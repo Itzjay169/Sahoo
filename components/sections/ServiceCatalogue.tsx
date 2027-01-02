@@ -7,35 +7,49 @@ import { ViewfinderFrame } from "@/components/ui/ViewfinderFrame";
 import { getPhotoById, SERVICES } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-// Sideways scroll-snap catalogue for all 7 CCTV services on /services with quick jump chips,
-// previous/next controls, and touch swipe support so mobile users never scroll endlessly vertically.
+// Sideways scroll-snap catalogue for all CCTV and biometric services on /services with
+// quick-jump chips, previous/next controls, and a trailing desktop spacer so the final card
+// snaps cleanly to the leading focal edge when selected.
 export function ServiceCatalogue() {
   const railRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
+  const getSlides = useCallback((): HTMLElement[] => {
+    const rail = railRef.current;
+    if (!rail) return [];
+    return Array.from(rail.querySelectorAll<HTMLElement>("[data-service-slide]"));
+  }, []);
+
   const updateScrollState = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
+    const slides = getSlides();
+    if (slides.length === 0) return;
+
     const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
     setCanPrev(rail.scrollLeft > 8);
     setCanNext(rail.scrollLeft < maxScroll - 8);
 
-    const children = Array.from(rail.children) as HTMLElement[];
-    if (children.length === 0) return;
+    if (maxScroll > 0 && rail.scrollLeft >= maxScroll - 12) {
+      setActiveIndex(slides.length - 1);
+      return;
+    }
+
     const railLeft = rail.scrollLeft + 24;
     let closest = 0;
     let minDist = Infinity;
-    children.forEach((child, idx) => {
-      const dist = Math.abs(child.offsetLeft - railLeft);
+    slides.forEach((slide, idx) => {
+      const dist = Math.abs(slide.offsetLeft - railLeft);
       if (dist < minDist) {
         minDist = dist;
         closest = idx;
       }
     });
     setActiveIndex(closest);
-  }, []);
+  }, [getSlides]);
 
   useEffect(() => {
     updateScrollState();
@@ -43,21 +57,23 @@ export function ServiceCatalogue() {
     return () => window.removeEventListener("resize", updateScrollState);
   }, [updateScrollState]);
 
-  const scrollByCard = (direction: -1 | 1) => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const firstCard = rail.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.offsetWidth + 24 : Math.round(rail.clientWidth * 0.85);
-    rail.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
-
   const scrollToIndex = (index: number) => {
     const rail = railRef.current;
-    if (!rail) return;
-    const target = rail.children[index] as HTMLElement | undefined;
-    if (target) {
-      rail.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
-    }
+    const slides = getSlides();
+    const target = slides[index];
+    if (!rail || !target) return;
+    setActiveIndex(index);
+    rail.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    tabRefs.current[index]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  };
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const next = Math.max(0, Math.min(SERVICES.length - 1, activeIndex + direction));
+    scrollToIndex(next);
   };
 
   return (
@@ -67,7 +83,7 @@ export function ServiceCatalogue() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-b border-[var(--line-hairline)] pb-5 md:flex-row md:items-center md:justify-between">
-          {/* Quick-jump chip strip (also horizontally scrollable on narrow phones) */}
+          {/* Quick-jump chip strip (horizontally scrollable on narrow phones) */}
           <div
             role="tablist"
             aria-label="Jump to service"
@@ -78,6 +94,9 @@ export function ServiceCatalogue() {
               return (
                 <button
                   key={service.slug}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={active}
@@ -97,13 +116,13 @@ export function ServiceCatalogue() {
 
           <div className="flex shrink-0 items-center justify-between gap-3 md:justify-end">
             <span className="font-timestamp text-xs text-[var(--ink-muted)]">
-              0{activeIndex + 1} / 0{SERVICES.length} · SWIPE
+              {String(activeIndex + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")} · SWIPE
             </span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => scrollByCard(-1)}
-                disabled={!canPrev}
+                disabled={!canPrev && activeIndex === 0}
                 aria-label="Previous service"
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-[var(--line-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-navy)] hover:bg-[var(--bg-sunken)] disabled:opacity-40"
               >
@@ -112,7 +131,7 @@ export function ServiceCatalogue() {
               <button
                 type="button"
                 onClick={() => scrollByCard(1)}
-                disabled={!canNext}
+                disabled={!canNext && activeIndex === SERVICES.length - 1}
                 aria-label="Next service"
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-[var(--line-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-navy)] hover:bg-[var(--bg-sunken)] disabled:opacity-40"
               >
@@ -128,7 +147,7 @@ export function ServiceCatalogue() {
           role="region"
           aria-label="Scrollable CCTV service catalogue"
           tabIndex={0}
-          className="scroll-rail mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
+          className="scroll-rail relative mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
         >
           {SERVICES.map((service) => {
             const photo = getPhotoById(service.photoId);
@@ -136,7 +155,8 @@ export function ServiceCatalogue() {
               <article
                 key={service.slug}
                 id={service.slug}
-                className="flex w-[88vw] max-w-[920px] shrink-0 snap-start flex-col gap-6 border border-[var(--line-hairline)] bg-[var(--bg-canvas)] p-5 sm:p-7 md:w-[78vw] lg:w-[820px] lg:flex-row lg:items-center lg:gap-9 lg:p-8"
+                data-service-slide
+                className="card-3d flex w-[88vw] max-w-[920px] shrink-0 snap-start flex-col gap-6 rounded-sm border border-[var(--line-hairline)] border-t-2 border-t-[var(--brand-blue)] bg-[var(--bg-canvas)] p-5 sm:p-7 md:w-[78vw] lg:w-[820px] lg:flex-row lg:items-center lg:gap-9 lg:p-8"
               >
                 <div className="w-full shrink-0 lg:w-[44%]">
                   <ViewfinderFrame
@@ -195,6 +215,8 @@ export function ServiceCatalogue() {
               </article>
             );
           })}
+          {/* Trailing spacer lets the final slide snap cleanly to the left focal position on lg+ */}
+          <div aria-hidden="true" className="hidden shrink-0 lg:block lg:w-[372px]" />
         </div>
       </div>
     </section>
